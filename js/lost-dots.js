@@ -159,7 +159,7 @@
   function spot(others) {
     const m = 28, text = main.getBoundingClientRect(), num = numeral.getBoundingClientRect();
     const inside = (x, y, r, pad) => x > r.left - pad && x < r.right + pad && y > r.top - pad && y < r.bottom + pad;
-    const ok = (x, y, avoid) => !inside(x, y, avoid, 24) && !(y < 70 && Math.abs(x - w / 2) < 80)
+    const ok = (x, y, avoid) => !inside(x, y, avoid, 24) && !(y < 70 && Math.abs(x - w / 2) < 80) && !(y > h - 80 && Math.abs(x - w / 2) < 90)
       && others.every(s => Math.hypot(s.ax - x, s.ay - y) > 64);
     for (const avoid of [text, num]) {
       for (let i = 0; i < 80; i++) {
@@ -167,7 +167,7 @@
         if (ok(x, y, avoid)) return { x, y };
       }
     }
-    return { x: m + Math.random() * (w - 2 * m), y: h - m - Math.random() * 60 };
+    return { x: m + Math.random() * (w - 2 * m), y: m + 60 + Math.random() * 60 };
   }
 
   function release() {
@@ -391,6 +391,16 @@
     morphStart = performance.now();
     setTimeout(() => { location.href = '/'; }, 250 + MORPH_FOR * 1.2 + 250);
   }
+
+  // the link at the foot of the page plays the same melt into the portrait on its way home
+  document.querySelectorAll('[data-home]').forEach(link => link.addEventListener('click', e => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    goHome();
+  }));
+  document.querySelectorAll('[data-home]').forEach(link => link.addEventListener('pointerenter', e => {
+    if (e.pointerType === 'mouse') play(pop, .3, .9 + Math.random() * .3);
+  }));
 
   // ---- Each frame
   function step() {

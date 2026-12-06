@@ -64,3 +64,30 @@ body.lost-page {
 }
 
 .lost-page .sound-toggle { position: fixed; }
+
+/* The way out for anyone who'd rather not play (or can't drag), in the style of the home
+   cover's "Tap to enter" */
+.lost__home {
+  position: fixed;
+  z-index: 3;
+  left: 50%;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  padding: 8px 14px;
+  border-radius: 999px;
+  box-shadow: none;
+  font: 500 13px/1 Figtree, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: .02em;
+  color: rgba(255, 255, 255, .45);
+  white-space: nowrap;
+  text-decoration: none;
+  transition: color .2s ease, opacity .4s ease-out;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lost__home:hover,
+.lost__home:focus-visible { color: #fff; box-shadow: none; }
+
+.lost__home:focus-visible { outline: 2px solid rgba(255, 255, 255, .6); outline-offset: 2px; }
+
+.lost.leaving ~ .lost__home { opacity: 0; pointer-events: none; }

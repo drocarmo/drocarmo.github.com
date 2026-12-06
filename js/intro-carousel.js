@@ -1,8 +1,9 @@
-// Turntable photo carousel: drag / swipe / click / arrow keys, tilt + glare on
-// the front card, Instagram-style dots.
-(function () {
-  var root = document.querySelector('.intro-carousel');
-  if (!root) return;
+// Turntable photo carousel: click a photo (or use the arrow keys) to bring it to the front;
+// tilt + glare on the front card.
+// Each .intro-carousel on the page runs on its own.
+
+function setup(root) {
+  var off = new AbortController(), on = { signal: off.signal }, alive = true;
 
   var stage = root.querySelector('.intro-carousel__stage');
   var cards = [].slice.call(root.querySelectorAll('.intro-carousel__card'));
@@ -16,8 +17,11 @@
   var STAGGER;          // px each step left rises and each step right drops (--stagger in CSS)
   var VISIBLE;          // how many steps out cards stay visible (--visible)
   var SHRINK;           // extra scale-down per step behind the front card (--shrink)
-  var DEPTH = 120;       // px each step pushes a card back
-  var TURN = 5;          // deg each step turns a card away
+  var VERTICAL;         // stack the cards up and down instead of side to side (--vertical)
+  var MIRROR;           // flip the sideways drift and the resting tilts, to mirror another stack (--mirror)
+  var DEPTH;             // px each step pushes a card back (--depth, default 120)
+  var TURN;              // deg each step turns a card away (--turn, default 5)
+  var SHADE_STEP;        // how much each step back darkens a card (--shade-step, default .28)
   // Each card keeps its own slight resting tilt, like loose prints in a stack
   var JITTER = [-3, 2.5, -1.5, 3, -2.5, 1.5, -2, 2, -1];
   var MAX_TILT = 4;      // deg of hover tilt on the front card
@@ -33,16 +37,28 @@
   var speed = 0;         // smoothed positions per frame, drives the lean
   var target = 0;
   var vel = 0;
-  var cardW;
+  var cardW, cardH;
 
   function measure() {
     cardW = cards[0].offsetWidth;
+    cardH = cards[0].offsetHeight;
     var css = getComputedStyle(stage);
     SPREAD = parseFloat(css.getPropertyValue('--spread')) || 0.3;
+    // --fill: push the first neighbours out until they reach the edges of the stage, so a
+    // narrow stack fans across the whole width instead of huddling in the middle
+    if (css.getPropertyValue('--fill').trim() === '1' && cardW) {
+      SPREAD = Math.max(SPREAD, (stage.offsetWidth - cardW) / 2 / cardW);
+    }
     SPREAD_FAR = parseFloat(css.getPropertyValue('--spread-far')) || SPREAD * 0.5;
     STAGGER = parseFloat(css.getPropertyValue('--stagger')) || 0;
     VISIBLE = parseFloat(css.getPropertyValue('--visible')) || 1.5;
     SHRINK = parseFloat(css.getPropertyValue('--shrink')) || 0;
+    VERTICAL = css.getPropertyValue('--vertical').trim() === '1';
+    MIRROR = css.getPropertyValue('--mirror').trim() === '1' ? -1 : 1;
+    var num = function (name, fallback) { var v = parseFloat(css.getPropertyValue(name)); return isNaN(v) ? fallback : v; };
+    DEPTH = num('--depth', 120);
+    TURN = num('--turn', 5);
+    SHADE_STEP = num('--shade-step', 0.28);
   }
   measure();
 
@@ -79,15 +95,21 @@
       var d = offset(i);
       var a = Math.abs(d);
       var s = d < 0 ? -1 : 1;
-      var x = s * (Math.min(a, 1) * SPREAD + Math.max(a - 1, 0) * SPREAD_FAR) * cardW;
-      var y = s * Math.min(a, VISIBLE) * STAGGER + (reduceMotion ? 0 : Math.sin(t / 1600 + i * 1.7) * 4);
+      var reach = s * (Math.min(a, 1) * SPREAD + Math.max(a - 1, 0) * SPREAD_FAR);
+      var drift = s * Math.min(a, VISIBLE) * STAGGER;
+      var bob = reduceMotion ? 0 : Math.sin(t / 1600 + i * 1.7) * 4;
       var lean = s * Math.min(a, 1.5);
       var tip = Math.max(-MAX_LEAN, Math.min(MAX_LEAN, -speed * 70));
+      // side to side the neighbours fan left and right and turn away about the vertical axis;
+      // stacked up and down they peek out above and below and tip back about the horizontal one
+      var x = VERTICAL ? drift * MIRROR : reach * cardW;
+      var y = (VERTICAL ? reach * cardH : drift) + bob;
+      var turn = VERTICAL ? 'rotateX(' + (lean * TURN) + 'deg)' : 'rotateY(' + (-lean * TURN + tip * 0.8) + 'deg)';
       card.style.transform =
-        'translate3d(' + x + 'px,' + y + 'px,' + (-a * DEPTH) + 'px) rotateY(' + (-lean * TURN + tip * 0.8) + 'deg) rotateZ(' + (JITTER[i % JITTER.length] + tip) + 'deg) scale(' + (1 - Math.min(a, VISIBLE) * SHRINK) + ')';
+        'translate3d(' + x + 'px,' + y + 'px,' + (-a * DEPTH) + 'px) ' + turn + ' rotateZ(' + (JITTER[i % JITTER.length] * MIRROR + tip) + 'deg) scale(' + (1 - Math.min(a, VISIBLE) * SHRINK) + ')';
       card.style.zIndex = String(100 - Math.round(a * 10));
       card.style.opacity = String(Math.max(0, Math.min(1, 1 - (a - VISIBLE) * 2.5)));
-      card.style.setProperty('--shade', String(Math.min(a, 2) * 0.28));
+      card.style.setProperty('--shade', String(Math.min(a, 2) * SHADE_STEP));
       card.classList.toggle('is-active', i === front && a < 0.5);
       card.setAttribute('aria-hidden', i === front ? 'false' : 'true');
 
@@ -120,7 +142,7 @@
     tilt.x += (tilt.tx - tilt.x) * 0.15;
     tilt.y += (tilt.ty - tilt.y) * 0.15;
     render(t);
-    requestAnimationFrame(frame);
+    if (alive) requestAnimationFrame(frame);
   }
 
   // Dots -------------------------------------------------------------------
@@ -128,13 +150,13 @@
   var dots = [];
   var winStart = 0;
 
-  cards.forEach(function (_, i) {
+  if (dotsEl) cards.forEach(function (_, i) {
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'intro-carousel__dot';
     b.setAttribute('role', 'tab');
     b.setAttribute('aria-label', 'Photo ' + (i + 1));
-    b.addEventListener('click', function () { goTo(i); });
+    b.addEventListener('click', function () { goTo(i); }, on);
     dotsEl.appendChild(b);
     dots.push(b);
   });
@@ -156,7 +178,7 @@
     });
   }
 
-  // Drag / swipe -----------------------------------------------------------
+  // Click ------------------------------------------------------------------
 
   stage.addEventListener('pointerdown', function (e) {
     if (e.button !== 0) return;
@@ -172,28 +194,13 @@
       card: cards.indexOf(e.target.closest('.intro-carousel__card'))
     };
     vel = 0;
-  });
+  }, on);
 
   stage.addEventListener('pointermove', function (e) {
-    if (drag && e.pointerId === drag.id) {
-      var dx = e.clientX - drag.startX;
-      if (!drag.moved && Math.abs(dx) > 6) {
-        drag.moved = true;
-        try { stage.setPointerCapture(e.pointerId); } catch (err) {}
-        root.classList.add('is-dragging');
-        tilt.tx = tilt.ty = 0;
-      }
-      if (drag.moved) {
-        var dt = Math.max(1, e.timeStamp - drag.lastT);
-        drag.v = 0.8 * ((e.clientX - drag.lastX) / dt) + 0.2 * drag.v;
-        drag.lastX = e.clientX;
-        drag.lastT = e.timeStamp;
-        drag.pos = drag.startPos - dx / stepPx();
-      }
-      return;
-    }
+    // No dragging: the photos only move when one is clicked
+    if (drag && e.pointerId === drag.id) return;
     if (e.pointerType === 'mouse') hoverTilt(e);
-  });
+  }, on);
 
   function release(e) {
     if (!drag || e.pointerId !== drag.id) return;
@@ -219,8 +226,8 @@
     renderDots();
   }
 
-  stage.addEventListener('pointerup', release);
-  stage.addEventListener('pointercancel', release);
+  stage.addEventListener('pointerup', release, on);
+  stage.addEventListener('pointercancel', release, on);
 
   // Hover tilt + glare -----------------------------------------------------
 
@@ -245,7 +252,7 @@
     hoverCard = -1;
   }
 
-  stage.addEventListener('pointerleave', resetTilt);
+  stage.addEventListener('pointerleave', resetTilt, on);
 
   // Keyboard ---------------------------------------------------------------
 
@@ -257,10 +264,55 @@
     if (document.activeElement && document.activeElement.classList.contains('intro-carousel__dot')) {
       dots[active()].focus();
     }
-  });
+  }, on);
 
-  window.addEventListener('resize', measure);
+  window.addEventListener('resize', measure, on);
 
   renderDots();
   requestAnimationFrame(frame);
+
+  // Stops this stack, so its photos can be handed to another
+  return function () {
+    alive = false;
+    off.abort();
+    dots.forEach(function (d) { d.remove(); });
+  };
+}
+
+// Wide screens put a stack either side of the text. Narrower ones have no room for that,
+// so the right stack's photos join the left one above the text, making one stack of six.
+// This follows the window across the breakpoint, splitting the stacks again when it widens.
+(function () {
+  var wide = window.matchMedia('(min-width: 1200px)');
+  var leftRoot = document.querySelector('.intro-carousel--left');
+  var rightRoot = document.querySelector('.intro-carousel--right');
+  var stops = [];
+
+  function cardsOf(root) { return [].slice.call(root.querySelectorAll('.intro-carousel__card')); }
+  function label(root) {
+    var all = cardsOf(root);
+    all.forEach(function (card, i) { card.setAttribute('aria-label', (i + 1) + ' of ' + all.length); });
+  }
+
+  function layout() {
+    stops.forEach(function (stop) { stop(); });
+    stops = [];
+    if (leftRoot && rightRoot) {
+      var leftStage = leftRoot.querySelector('.intro-carousel__stage');
+      var rightStage = rightRoot.querySelector('.intro-carousel__stage');
+      if (wide.matches) {
+        cardsOf(leftRoot).forEach(function (card) { if (card.dataset.home === 'right') rightStage.appendChild(card); });
+        rightRoot.hidden = false;
+      } else {
+        cardsOf(rightRoot).forEach(function (card) { card.dataset.home = 'right'; leftStage.appendChild(card); });
+        rightRoot.hidden = true;
+      }
+      label(leftRoot);
+      label(rightRoot);
+    }
+    document.querySelectorAll('.intro-carousel:not([hidden])').forEach(function (root) { stops.push(setup(root)); });
+  }
+
+  layout();
+  wide.addEventListener('change', layout);
 })();

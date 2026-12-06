@@ -25,12 +25,17 @@
   }
 
   @include grid.screen-large {
-    padding: 0 60px;
+    position: relative;  // holds the scroll hint at its bottom
+    padding: 0 32px;
     margin: 0;
     min-height: auto;
-    max-height: 100vh;
+    height: 100vh;
+    flex: 0 0 auto;  // the body is a column now, so a 100% basis would squash it
     justify-content: center;
     align-self: center;
+    // a stack of photos either side of the text, so the page takes the whole width
+    max-width: 1680px;
+    width: 100%;
   }
 
   .header {
@@ -107,14 +112,16 @@
       gap: 24px;
       padding: 16px;
 
+      // Narrower screens stack it all: one set of photos, the text, then the other set.
+      // Wide screens put the text in the middle with a set of photos either side.
       @include grid.screen-medium {
-        flex-direction: row;
         align-items: center;
-        gap: 64px;
+        gap: 48px;
       }
-      
+
       @include grid.screen-large {
-        gap: 120px;
+        flex-direction: row;
+        gap: 24px;
         flex: 1;
         min-height: 0;
       }
@@ -127,19 +134,26 @@
         gap: 30px;  // between the photos and the dots under them
         user-select: none;
         -webkit-user-select: none;
+
+        // the right stack, emptied into the left one on narrower screens (js/intro-carousel.js)
+        &[hidden] { display: none; }
         -webkit-touch-callout: none;
 
-        @include grid.screen-medium {
-          width: 42%;
-          flex-shrink: 0;
-        }
-
         @include grid.screen-large {
-          width: 44%;
+          width: auto;
+          flex: 1 1 0;
+          min-width: 0;
         }
 
-        &.is-dragging .intro-carousel__stage {
-          cursor: grabbing;
+        // the photos behind the front one are what you click to bring forward
+        .intro-carousel__card:not(.is-active) {
+          cursor: pointer;
+        }
+
+        // wide screens: each column sits out toward its edge of the window
+        @include grid.screen-large {
+          &.intro-carousel--left .intro-carousel__stage { justify-items: start; padding-left: 40px; }
+          &.intro-carousel--right .intro-carousel__stage { justify-items: end; padding-right: 40px; --mirror: 1; }  // a mirror image of the left column
         }
       }
 
@@ -160,18 +174,28 @@
         --visible: 2.5;
         --shrink: 0.12; // extra scale-down per step, so the front card dominates
 
+        // tablets: the front photo big in the middle, the other two out at the edges
         @include grid.screen-medium {
+          --fill: 1;
           --spread: 0.22;
           --spread-far: 0.11;
           --visible: 1.5;
-          --shrink: 0;
+          --shrink: 0.08;
         }
 
+        // wide screens lay each set out as a loose column beside the text: one photo up top,
+        // one in the middle and one below, each overlapping the next a little
         @include grid.screen-large {
-          --spread: 0.38;
-          --spread-far: 0.19;
+          --vertical: 1;
+          --fill: 0;
+          --spread: 0.6;
+          --spread-far: 0.3;
+          --stagger: 28px;
+          --shrink: 0;
+          --depth: 0;
+          --turn: 0;
+          --shade-step: 0.1;
         }
-        cursor: grab;
         touch-action: pan-y;
         outline: none;
 
@@ -184,10 +208,15 @@
       .intro-carousel__card {
         grid-area: 1 / 1;
         position: relative;
-        width: 68%;
+        // kept short on narrow screens, so the text starts well within the first screen
+        width: min(50%, calc(34vh * 0.75));
 
         @include grid.screen-medium {
-          width: min(74%, calc(62vh * 0.75));
+          width: min(40%, calc(38vh * 0.75));
+        }
+
+        @include grid.screen-large {
+          width: min(84%, calc(39vh * 0.75));
         }
         aspect-ratio: 3 / 4;
         margin: 0;
@@ -289,17 +318,26 @@
         flex-direction: column;
         gap: 16px;
 
+        @include grid.screen-medium {
+          max-width: 620px;
+        }
+
         @include grid.screen-large {
-          width: 65%;
+          gap: 9px;
+          width: min(520px, 36vw);
+          flex-shrink: 0;
           min-height: 0;
         }
 
         p {
           margin: 0;
+          text-wrap: pretty;  // no paragraph ends on a lone word
 
           // a touch smaller beside the photos, so the text has room above and below it
           @include grid.screen-large {
-            &:not(.cursive) { font-size: 21px; }
+            &:not(.cursive) { font-size: 21px; line-height: 1.36; letter-spacing: -0.035em; }
+            // a narrow column with every line about the same length, so the right edge doesn't hang
+            text-wrap: balance;
           }
           
           &:last-child {
@@ -325,4 +363,37 @@
       }
     }
   }
+}
+
+html:has(.scroll-hint) { scroll-behavior: smooth; }
+
+// Wide screens: a faint arrow at the bottom of the first screen, hinting at the work below
+.scroll-hint {
+  display: none;
+
+  @include grid.screen-large {
+    display: block;
+    position: absolute;
+    left: 50%;
+    bottom: 28px;
+    translate: -50% 0;
+    padding: 8px;
+    color: #fff;
+    &, &:hover { box-shadow: none; }  // no link underline
+    animation: scroll-hint-bob 2.4s ease-in-out infinite;
+
+    // the faintness sits on the arrow itself, since the link's own opacity fades in with the intro
+    svg { display: block; opacity: 0.2; transition: opacity 0.3s ease; }
+    &:hover svg,
+    &:focus-visible svg { opacity: 0.6; }
+  }
+}
+
+@keyframes scroll-hint-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-hint { animation: none; }
 }

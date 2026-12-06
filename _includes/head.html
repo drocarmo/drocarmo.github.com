@@ -3,7 +3,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="Copyright" content="Copyright Pedro Carmo 2015. All Rights Reserved.">
-  <link rel="shortcut icon" href="{{ base.url }}/assets/images/favicon.ico" type="image/x-icon"/>
+  <!-- the favicon is a round crop of my portrait; the home-screen icon stays square, since iOS rounds its corners -->
+  <link rel="icon" href="{{ base.url }}/assets/images/favicon.png?v=3" type="image/png" sizes="128x128">
+  <link rel="apple-touch-icon" href="{{ base.url }}/assets/images/apple-touch-icon.png">
   {% if page.url == "/" %}
   <!-- the particle portrait is the first thing on screen, so its source photo comes first -->
   <link rel="preload" as="image" href="/assets/images/avatar-particles.jpg" fetchpriority="high">

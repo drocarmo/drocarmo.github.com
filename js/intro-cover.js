@@ -91,23 +91,27 @@
   // pass several photos in one frame, so count how many it moved and patter one pop for each,
   // spaced like a quick sweep over the dots (the carousel marks the front card .is-active;
   // watching for that keeps the two scripts apart)
-  const cards = [...document.querySelectorAll('.intro-carousel__card')];
-  let front = cards.findIndex(c => c.classList.contains('is-active')), owed = 0, popping = 0;
+  let owed = 0, popping = 0;
   const popNext = () => {
     if (owed > 0 && !muted && pop && audio && audio.state === 'running') { owed--; play(pop, .28, .9 + Math.random() * .3); }
     else owed = 0;
     popping = owed > 0 ? setTimeout(popNext, POP_GAP + 15) : 0;
   };
-  const frontCardPop = new MutationObserver(() => {
-    const now = cards.findIndex(c => c.classList.contains('is-active'));
-    if (now === -1 || now === front) return;
-    const n = cards.length, steps = Math.min((now - front + n) % n, (front - now + n) % n);
-    front = now;
-    if (!body.classList.contains('intro-open')) return;
-    owed = Math.min(owed + steps, 6);
-    if (!popping) popNext();
+  // each stack of photos is watched on its own
+  document.querySelectorAll('.intro-carousel').forEach(stack => {
+    const cards = [...stack.querySelectorAll('.intro-carousel__card')];
+    let front = cards.findIndex(c => c.classList.contains('is-active'));
+    const frontCardPop = new MutationObserver(() => {
+      const now = cards.findIndex(c => c.classList.contains('is-active'));
+      if (now === -1 || now === front) return;
+      const n = cards.length, steps = Math.min((now - front + n) % n, (front - now + n) % n);
+      front = now;
+      if (!body.classList.contains('intro-open')) return;
+      owed = Math.min(owed + steps, 6);
+      if (!popping) popNext();
+    });
+    cards.forEach(card => frontCardPop.observe(card, { attributes: true, attributeFilter: ['class'] }));
   });
-  cards.forEach(card => frontCardPop.observe(card, { attributes: true, attributeFilter: ['class'] }));
 
   function patter(t, touched, touch) {
     if (!touched || t - lastPop < POP_GAP) return;
@@ -308,15 +312,26 @@
     // Side by side (desktop), the intro streams in centred on the screen and then slides over to
     // its place on the right, making room for the photos to slide in last. Stacked (phones), the
     // photos sit above the text and arrive with its first paragraph.
-    const carousel = document.querySelector('.intro-carousel'), textBox = document.querySelector('.intro-text');
+    // With a stack of photos either side (wide screens), the text is already centred: it
+    // streams in where it is and the stacks slide in from their own sides
+    const carousels = [...document.querySelectorAll('.intro-carousel')], textBox = document.querySelector('.intro-text');
+    const carousel = carousels[0];
     const stacked = !carousel || !textBox || carousel.getBoundingClientRect().bottom <= textBox.getBoundingClientRect().top;
+    let scoot = 0;
     if (!stacked && !reduce.matches) {
       const r = textBox.getBoundingClientRect();
-      textBox.style.transition = 'none';
-      textBox.style.translate = `${Math.round(innerWidth / 2 - (r.left + r.width / 2))}px 0`;
-      textBox.getBoundingClientRect();  // apply it before the lines are measured below
-      carousel.style.setProperty('--enter-x', '-120px');
-      carousel.style.setProperty('--enter-y', '0px');
+      scoot = Math.round(innerWidth / 2 - (r.left + r.width / 2));
+      if (Math.abs(scoot) < 24) scoot = 0;
+      if (scoot) {
+        textBox.style.transition = 'none';
+        textBox.style.translate = `${scoot}px 0`;
+        textBox.getBoundingClientRect();  // apply it before the lines are measured below
+      }
+      for (const c of carousels) {
+        const right = c.getBoundingClientRect().left > r.left;
+        c.style.setProperty('--enter-x', right ? '120px' : '-120px');
+        c.style.setProperty('--enter-y', '0px');
+      }
     }
     const paras = textLines();
     const reveal = () => { body.classList.add('intro-open'); body.classList.remove('intro-covered'); };
@@ -367,13 +382,17 @@
     // moment the first paragraph's dots set off, so the top of the screen isn't left empty
     // while the text streams in below.
     let textDone = 100, photoGap = PHOTO_GAP * .7;
-    if (!stacked) {
+    if (!stacked && scoot) {
       const textClear = (paras.length - 1) * PARA_GAP + FLY_FOR * .85 + 270;
       setTimeout(() => {
         textBox.style.transition = `translate ${SCOOT_FOR}ms cubic-bezier(.65, 0, .35, 1)`;
         textBox.style.translate = '0px 0';
       }, textClear);
       textDone = textClear + SCOOT_FOR * .7;  // once the text has mostly cleared the left side
+      photoGap = PHOTO_GAP;
+    } else if (!stacked) {
+      // centred: the photos come in as the last paragraphs settle
+      textDone = (paras.length - 2) * PARA_GAP + FLY_FOR * .85;
       photoGap = PHOTO_GAP;
     }
     const cards = [...document.querySelectorAll('.intro-carousel__card')]
@@ -385,8 +404,7 @@
       setTimeout(() => { card.classList.add('is-revealing'); card.classList.remove('is-waiting'); }, at);
       setTimeout(() => card.classList.remove('is-revealing'), at + 700);
     });
-    const carouselDots = document.querySelector('.intro-carousel__dots');
-    if (carouselDots) carouselDots.style.transitionDelay = `${textDone + 3 * photoGap + 150}ms`;
+    document.querySelectorAll('.intro-carousel__dots').forEach(el => { el.style.transitionDelay = `${textDone + 3 * photoGap + 150}ms`; });
     flowStart = performance.now();
     wake();
     reveal();

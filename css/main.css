@@ -432,13 +432,6 @@ body {
   min-height: 100vh;
   overflow-x: clip;
 }
-@media screen and (min-width: 1200px) {
-  html,
-  body {
-    height: 100vh;
-    overflow: hidden;
-  }
-}
 
 body {
   margin: 0 auto;
@@ -448,7 +441,7 @@ body {
 @media screen and (min-width: 1200px) {
   body {
     display: flex;
-    justify-content: center;
+    flex-direction: column;
     align-items: center;
     margin: 0;
   }
@@ -472,12 +465,16 @@ body {
 }
 @media screen and (min-width: 1200px) {
   .home {
-    padding: 0 60px;
+    position: relative;
+    padding: 0 32px;
     margin: 0;
     min-height: auto;
-    max-height: 100vh;
+    height: 100vh;
+    flex: 0 0 auto;
     justify-content: center;
     align-self: center;
+    max-width: 1680px;
+    width: 100%;
   }
 }
 .home .header {
@@ -552,14 +549,14 @@ body {
 }
 @media screen and (min-width: 700px) {
   .home .body .intro {
-    flex-direction: row;
     align-items: center;
-    gap: 64px;
+    gap: 48px;
   }
 }
 @media screen and (min-width: 1200px) {
   .home .body .intro {
-    gap: 120px;
+    flex-direction: row;
+    gap: 24px;
     flex: 1;
     min-height: 0;
   }
@@ -574,19 +571,29 @@ body {
   -webkit-user-select: none;
   -webkit-touch-callout: none;
 }
-@media screen and (min-width: 700px) {
-  .home .body .intro .intro-carousel {
-    width: 42%;
-    flex-shrink: 0;
-  }
+.home .body .intro .intro-carousel[hidden] {
+  display: none;
 }
 @media screen and (min-width: 1200px) {
   .home .body .intro .intro-carousel {
-    width: 44%;
+    width: auto;
+    flex: 1 1 0;
+    min-width: 0;
   }
 }
-.home .body .intro .intro-carousel.is-dragging .intro-carousel__stage {
-  cursor: grabbing;
+.home .body .intro .intro-carousel .intro-carousel__card:not(.is-active) {
+  cursor: pointer;
+}
+@media screen and (min-width: 1200px) {
+  .home .body .intro .intro-carousel.intro-carousel--left .intro-carousel__stage {
+    justify-items: start;
+    padding-left: 40px;
+  }
+  .home .body .intro .intro-carousel.intro-carousel--right .intro-carousel__stage {
+    justify-items: end;
+    padding-right: 40px;
+    --mirror: 1;
+  }
 }
 .home .body .intro .intro-carousel__stage {
   position: relative;
@@ -600,22 +607,29 @@ body {
   --stagger: 12px;
   --visible: 2.5;
   --shrink: 0.12;
-  cursor: grab;
   touch-action: pan-y;
   outline: none;
 }
 @media screen and (min-width: 700px) {
   .home .body .intro .intro-carousel__stage {
+    --fill: 1;
     --spread: 0.22;
     --spread-far: 0.11;
     --visible: 1.5;
-    --shrink: 0;
+    --shrink: 0.08;
   }
 }
 @media screen and (min-width: 1200px) {
   .home .body .intro .intro-carousel__stage {
-    --spread: 0.38;
-    --spread-far: 0.19;
+    --vertical: 1;
+    --fill: 0;
+    --spread: 0.6;
+    --spread-far: 0.3;
+    --stagger: 28px;
+    --shrink: 0;
+    --depth: 0;
+    --turn: 0;
+    --shade-step: 0.1;
   }
 }
 .home .body .intro .intro-carousel__stage:focus-visible .intro-carousel__card.is-active .intro-carousel__tilt {
@@ -625,7 +639,7 @@ body {
 .home .body .intro .intro-carousel__card {
   grid-area: 1/1;
   position: relative;
-  width: 68%;
+  width: min(50%, 25.5vh);
   aspect-ratio: 3/4;
   margin: 0;
   border-radius: 16px;
@@ -634,7 +648,12 @@ body {
 }
 @media screen and (min-width: 700px) {
   .home .body .intro .intro-carousel__card {
-    width: min(74%, 46.5vh);
+    width: min(40%, 28.5vh);
+  }
+}
+@media screen and (min-width: 1200px) {
+  .home .body .intro .intro-carousel__card {
+    width: min(84%, 29.25vh);
   }
 }
 .home .body .intro .intro-carousel__card::after {
@@ -715,18 +734,31 @@ body {
   flex-direction: column;
   gap: 16px;
 }
+@media screen and (min-width: 700px) {
+  .home .body .intro .intro-text {
+    max-width: 620px;
+  }
+}
 @media screen and (min-width: 1200px) {
   .home .body .intro .intro-text {
-    width: 65%;
+    gap: 9px;
+    width: min(520px, 36vw);
+    flex-shrink: 0;
     min-height: 0;
   }
 }
 .home .body .intro .intro-text p {
   margin: 0;
+  text-wrap: pretty;
 }
 @media screen and (min-width: 1200px) {
+  .home .body .intro .intro-text p {
+    text-wrap: balance;
+  }
   .home .body .intro .intro-text p:not(.cursive) {
     font-size: 21px;
+    line-height: 1.36;
+    letter-spacing: -0.035em;
   }
 }
 .home .body .intro .intro-text p:last-child {
@@ -747,6 +779,50 @@ body {
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+html:has(.scroll-hint) {
+  scroll-behavior: smooth;
+}
+
+.scroll-hint {
+  display: none;
+}
+@media screen and (min-width: 1200px) {
+  .scroll-hint {
+    display: block;
+    position: absolute;
+    left: 50%;
+    bottom: 28px;
+    translate: -50% 0;
+    padding: 8px;
+    color: #fff;
+    animation: scroll-hint-bob 2.4s ease-in-out infinite;
+  }
+  .scroll-hint, .scroll-hint:hover {
+    box-shadow: none;
+  }
+  .scroll-hint svg {
+    display: block;
+    opacity: 0.2;
+    transition: opacity 0.3s ease;
+  }
+  .scroll-hint:hover svg, .scroll-hint:focus-visible svg {
+    opacity: 0.6;
+  }
+}
+
+@keyframes scroll-hint-bob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-hint {
+    animation: none;
+  }
+}
 .back {
   margin: 0 auto;
   z-index: 1000;
@@ -1022,6 +1098,23 @@ body.intro-covered {
   overflow: hidden;
 }
 
+html:has(> body.intro-covered) {
+  overflow: hidden;
+}
+
+body.has-intro-cover .work,
+body.has-intro-cover .scroll-hint {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 600ms ease-out 1200ms, visibility 0s linear 1200ms;
+}
+
+body.intro-open .work,
+body.intro-open .scroll-hint {
+  opacity: 1;
+  visibility: visible;
+}
+
 .intro-cover {
   position: fixed;
   inset: 0;
@@ -1110,6 +1203,7 @@ body.intro-covered {
 @media screen and (min-width: 1200px) {
   body.has-intro-cover .home {
     margin-top: calc(44px + env(safe-area-inset-top, 0px));
+    height: calc(100vh - 44px - env(safe-area-inset-top, 0px));
   }
 }
 .sound-toggle {
@@ -1289,6 +1383,146 @@ body.intro-open .intro-carousel__dots {
     opacity: 1;
     transition: opacity 200ms ease;
   }
+}
+.work {
+  display: flex;
+  flex-direction: column;
+  gap: 120px;
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 80px 20px 120px;
+}
+@media screen and (min-width: 700px) {
+  .work {
+    gap: 160px;
+    padding: 120px 40px 160px;
+  }
+}
+@media screen and (min-width: 1200px) {
+  .work {
+    gap: 200px;
+    padding: 160px 60px 200px;
+  }
+}
+
+.work-item {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+@media screen and (min-width: 700px) {
+  .work-item {
+    gap: 56px;
+  }
+}
+
+.work-item__asset {
+  width: 100%;
+  aspect-ratio: 16/10;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.work-item__info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+@media screen and (min-width: 700px) {
+  .work-item__info {
+    display: grid;
+    grid-template-columns: minmax(max-content, 2fr) 3fr;
+    gap: 40px;
+    align-items: start;
+  }
+}
+
+.work-item__heading {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 10px;
+  align-items: center;
+}
+.work-item__heading .work-item__meta {
+  grid-column: 1/-1;
+}
+@media screen and (min-width: 700px) {
+  .work-item__heading {
+    column-gap: 12px;
+  }
+}
+
+.work-item__icon {
+  display: block;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+}
+@media screen and (min-width: 700px) {
+  .work-item__icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+  }
+}
+
+.work-item__title {
+  margin: 0;
+  white-space: nowrap;
+  font-family: "Shippori Mincho B1", serif;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  font-size: 28px;
+  color: var(--text);
+}
+@media screen and (min-width: 700px) {
+  .work-item__title {
+    font-size: 34px;
+  }
+}
+
+.work-item__meta {
+  margin: 6px 0 0;
+  font-size: 17px;
+  letter-spacing: -0.03em;
+  color: rgba(241, 249, 255, 0.55);
+}
+
+.work-item__summary {
+  margin: 0;
+  font-size: 19px;
+  letter-spacing: -0.03em;
+  color: rgba(241, 249, 255, 0.78);
+  text-wrap: pretty;
+}
+@media screen and (min-width: 700px) {
+  .work-item__summary {
+    font-size: 20px;
+    padding-top: 6px;
+  }
+}
+
+.work-more {
+  margin: 0;
+  text-align: center;
+  font-size: 19px;
+  letter-spacing: -0.03em;
+  color: rgba(241, 249, 255, 0.78);
+  text-wrap: pretty;
+}
+@media screen and (min-width: 700px) {
+  .work-more {
+    font-size: 20px;
+  }
+}
+.work-more a {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
 }
 
 /*# sourceMappingURL=main.css.map */

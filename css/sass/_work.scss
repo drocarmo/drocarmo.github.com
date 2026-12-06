@@ -1,0 +1,143 @@
+// Work, below the intro: one section per project. A big asset centred on top, then the
+// title and dates on the left and a short summary on the right.
+
+@use "grid";
+@use "type";
+
+.work {
+  display: flex;
+  flex-direction: column;
+  gap: 120px;
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 80px 20px 120px;
+
+  @include grid.screen-medium {
+    gap: 160px;
+    padding: 120px 40px 160px;
+  }
+
+  @include grid.screen-large {
+    gap: 200px;
+    padding: 160px 60px 200px;
+  }
+}
+
+.work-item {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+
+  @include grid.screen-medium {
+    gap: 56px;
+  }
+}
+
+// Stand-in until each project's asset arrives
+.work-item__asset {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.work-item__info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  @include grid.screen-medium {
+    display: grid;
+    // a wider summary column, so a summary fits in two lines; the title's column grows to
+    // fit its title on one line
+    grid-template-columns: minmax(max-content, 2fr) 3fr;
+    gap: 40px;
+    align-items: start;
+  }
+}
+
+// The company's app icon sits in line with the title, like "[icon] Huddles", with the dates
+// below, so each section is recognisable at a glance
+.work-item__heading {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 10px;
+  align-items: center;
+
+  .work-item__meta { grid-column: 1 / -1; }
+
+  @include grid.screen-medium {
+    column-gap: 12px;
+  }
+}
+
+.work-item__icon {
+  display: block;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+
+  @include grid.screen-medium {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+  }
+}
+
+.work-item__title {
+  margin: 0;
+  white-space: nowrap;
+  font-family: type.$type-shippori;
+  font-weight: type.$type-weight-regular;
+  letter-spacing: type.$tracking-serif;
+  line-height: 1.2;
+  font-size: 28px;
+  color: var(--text);
+
+  @include grid.screen-medium {
+    font-size: 34px;
+  }
+}
+
+.work-item__meta {
+  margin: 6px 0 0;
+  font-size: 17px;
+  letter-spacing: type.$tracking-serif;
+  color: rgba(241, 249, 255, 0.55);
+}
+
+.work-item__summary {
+  margin: 0;
+  font-size: 19px;
+  letter-spacing: type.$tracking-serif;
+  color: rgba(241, 249, 255, 0.78);
+  text-wrap: pretty;
+
+  @include grid.screen-medium {
+    font-size: 20px;
+    padding-top: 6px;
+  }
+}
+
+// A closing line under the last project, pointing to the full portfolio
+.work-more {
+  margin: 0;
+  text-align: center;
+  font-size: 19px;
+  letter-spacing: type.$tracking-serif;
+  color: rgba(241, 249, 255, 0.78);
+  text-wrap: pretty;
+
+  @include grid.screen-medium {
+    font-size: 20px;
+  }
+
+  a {
+    color: var(--text);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+  }
+}

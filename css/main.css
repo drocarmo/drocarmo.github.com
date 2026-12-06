@@ -1431,6 +1431,13 @@ body.intro-open .intro-carousel__dots {
   border-radius: 16px;
   background: rgba(255, 255, 255, 0.04);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+.work-item__asset img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .work-item__info {
@@ -1467,6 +1474,7 @@ body.intro-open .intro-carousel__dots {
   width: 28px;
   height: 28px;
   border-radius: 7px;
+  translate: 0 2px;
 }
 @media screen and (min-width: 700px) {
   .work-item__icon {
@@ -1475,12 +1483,24 @@ body.intro-open .intro-carousel__dots {
     border-radius: 8px;
   }
 }
+.work-item__icon--bare {
+  width: 21px;
+  height: 21px;
+  border-radius: 0;
+}
+@media screen and (min-width: 700px) {
+  .work-item__icon--bare {
+    width: 25px;
+    height: 25px;
+    border-radius: 0;
+  }
+}
 
 .work-item__title {
   margin: 0;
   white-space: nowrap;
   font-family: "Shippori Mincho B1", serif;
-  font-weight: 400;
+  font-weight: 500;
   letter-spacing: -0.03em;
   line-height: 1.2;
   font-size: 28px;
@@ -1520,6 +1540,10 @@ body.intro-open .intro-carousel__dots {
   letter-spacing: -0.03em;
   color: rgba(241, 249, 255, 0.78);
   text-wrap: pretty;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2em;
 }
 @media screen and (min-width: 700px) {
   .work-more {
@@ -1528,9 +1552,6 @@ body.intro-open .intro-carousel__dots {
 }
 .work-more a {
   color: var(--text);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-  text-decoration-thickness: 1px;
 }
 
 /*# sourceMappingURL=main.css.map */

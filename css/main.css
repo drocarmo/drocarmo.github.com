@@ -364,6 +364,12 @@ p {
     font-size: 24px;
   }
 }
+p.cursive {
+  font-family: "Mr De Haviland", cursive;
+  font-weight: 400;
+  letter-spacing: normal;
+  font-size: 52px;
+}
 
 .dash {
   position: relative;
@@ -719,9 +725,12 @@ body {
   margin: 0;
 }
 @media screen and (min-width: 1200px) {
-  .home .body .intro .intro-text p {
+  .home .body .intro .intro-text p:not(.cursive) {
     font-size: 21px;
   }
+}
+.home .body .intro .intro-text p:last-child {
+  margin-top: 8px;
 }
 .home .body .intro .intro-text .inline-logo {
   height: 1em;

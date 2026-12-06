@@ -10,6 +10,7 @@
 $type-figtree: Figtree, sans-serif;
 $type-shippori: "Shippori Mincho B1", serif;
 $type-source-code: "Source Code Pro", monospace;
+$type-de-haviland: "Mr De Haviland", cursive;
 $type-weight-light: 300;
 $type-weight-regular: 400;
 $type-weight-medium: 500;
@@ -115,6 +116,13 @@ p {
 
   @include grid.screen-medium {
     font-size: 24px;
+  }
+
+  &.cursive {
+    font-family: $type-de-haviland;
+    font-weight: $type-weight-regular;  // it only comes in one weight
+    letter-spacing: normal;
+    font-size: 52px;
   }
 }
 

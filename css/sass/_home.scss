@@ -299,7 +299,11 @@
 
           // a touch smaller beside the photos, so the text has room above and below it
           @include grid.screen-large {
-            font-size: 21px;
+            &:not(.cursive) { font-size: 21px; }
+          }
+          
+          &:last-child {
+            margin-top: 8px;
           }
         }
         .inline-logo {

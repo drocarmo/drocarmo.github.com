@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en" class="lost-page">
+    {% include head.html %}
+    <body class="lost-page">
+      <!-- Figtree for the small labels and the dots' progress, and Mr De Haviland for the signature -->
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500&display=swap">
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mr+De+Haviland&text=Pedro&display=swap">
+      <link rel="stylesheet" href="/css/lost.css?v={{ site.time | date: "%s" }}">
+
+      {{ content }}
+
+      <script src="/js/lost-dots.js?v={{ site.time | date: "%s" }}" defer></script>
+      {% include footer.html %}
+    </body>
+</html>

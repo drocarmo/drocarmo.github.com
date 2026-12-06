@@ -1,10 +1,18 @@
 ---
-layout: error
-title: Ops!
+layout: lost
+title: Lost
+permalink: /404.html
 ---
 
-<div class="container error__text">
-  <h1>Uh oh, I’m sorry this happened to you.</h1>
-  <p>I know you’re probably upset right now, but let’s not get over our heads here. Go back to <a href="http://drocarmo.com/">drocarmo.com</a>, you’ll probably find what you’re looking for there.</p>
-  <p class="small">Still something wrong? Hit me up on twitter on <a href="https://twitter.com/drocarmo">@drocarmo</a>.</p>
-</div>
+<canvas class="lost__canvas" aria-hidden="true"></canvas>
+<button class="sound-toggle" type="button" aria-pressed="false">Sound off</button>
+
+<main class="lost">
+  <div class="lost__numeral" role="img" aria-label="404"></div>
+  <p class="lost__status" aria-live="polite"></p>
+  <div class="lost__letter">
+    <p>Uh oh, this page wandered off. So did a few of my dots.</p>
+    <p>Help them back home, or I’ll <a href="/" data-home>walk you to drocarmo.com</a>.</p>
+    <p class="cursive">Pedro</p>
+  </div>
+</main>

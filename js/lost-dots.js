@@ -76,9 +76,6 @@
   } else if (soundBtn) {
     soundBtn.hidden = true;
   }
-  document.querySelectorAll('.lost a').forEach(link => link.addEventListener('pointerenter', e => {
-    if (e.pointerType === 'mouse') play(pop, .3, .9 + Math.random() * .3);
-  }));
 
   function patter(t, touched, touch) {
     if (!touched || t - lastPop < POP_GAP) return;
@@ -394,12 +391,6 @@
     morphStart = performance.now();
     setTimeout(() => { location.href = '/'; }, 250 + MORPH_FOR * 1.2 + 250);
   }
-
-  document.querySelectorAll('[data-home]').forEach(link => link.addEventListener('click', e => {
-    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    e.preventDefault();
-    goHome();
-  }));
 
   // ---- Each frame
   function step() {

@@ -48,33 +48,17 @@ body.lost-page {
 
 .lost__status {
   min-height: 1.4em;
-  margin: 20px 0 32px;
+  margin: 20px 0 0;
   font: 500 13px/1.4 Figtree, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   letter-spacing: .02em;
   text-align: center;
   color: rgba(255, 255, 255, .5);
 }
 
-.lost__letter p {
-  margin: 0;
-  text-wrap: balance;  /* even lines, so no word or two is left on its own */
-}
+/* As the dots fly off to the portrait, the counter blurs away */
+.lost__status { transition: opacity 400ms ease-out, filter 400ms ease-out; }
 
-.lost__letter p + p { margin-top: .75em; }
-
-.lost__letter .cursive {
-  margin-top: .35em;
-  line-height: 1;
-}
-
-/* As the dots fly off to the portrait, the words blur away */
-.lost__status,
-.lost__letter {
-  transition: opacity 400ms ease-out, filter 400ms ease-out;
-}
-
-.lost.leaving .lost__status,
-.lost.leaving .lost__letter {
+.lost.leaving .lost__status {
   opacity: 0;
   filter: blur(4px);
 }

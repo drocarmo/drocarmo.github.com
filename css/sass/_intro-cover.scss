@@ -140,7 +140,7 @@ body.has-intro-cover {
     opacity: 0;
     filter: blur(4px);
     translate: 0 4px;
-    transition: opacity 550ms ease-out, filter 550ms ease-out, translate 550ms cubic-bezier(.2, .8, .2, 1);
+    transition: opacity 360ms ease-out, filter 360ms ease-out, translate 360ms cubic-bezier(.2, .8, .2, 1);
   }
 
   // Photos just fade and lift, without blur: a filter on a layer inside the carousel's

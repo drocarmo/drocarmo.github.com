@@ -20,12 +20,12 @@
   const DAMP = .84;      // velocity kept each frame
   const STREAK = 12;     // longest tail a moving dot draws, in px
   const INTRO_FOR = 900;    // ms each dot takes to settle on load
-  const FLY_FOR = 1000;     // ms a dot takes to travel from the portrait to its line of text
-  const PARA_GAP = 480;     // ms between paragraphs setting off
-  const LAUNCH_SPREAD = 160; // ms over which one paragraph's dots set off, so each stream stays together
-  const MELT_FOR = 380;     // ms a dot takes to fade out once it lands, as its text fades in
-  const PHOTO_GAP = 280;    // ms between the carousel's photos appearing, after the text
-  const SCOOT_FOR = 900;    // ms the centred text takes to slide over to its place (desktop)
+  const FLY_FOR = 620;      // ms a dot takes to travel from the portrait to its line of text
+  const PARA_GAP = 220;     // ms between paragraphs setting off
+  const LAUNCH_SPREAD = 110; // ms over which one paragraph's dots set off, so each stream stays together
+  const MELT_FOR = 270;     // ms a dot takes to fade out once it lands, as its text fades in
+  const PHOTO_GAP = 180;    // ms between the carousel's photos appearing, after the text
+  const SCOOT_FOR = 650;    // ms the centred text takes to slide over to its place (desktop)
   const TRAVELLERS = .35;   // share of the dots that fly to the text; the rest dissolve in place
   const DISSOLVE_FOR = 420; // ms the staying dots take to fade out
 
@@ -368,7 +368,7 @@
     // while the text streams in below.
     let textDone = 100, photoGap = PHOTO_GAP * .7;
     if (!stacked) {
-      const textClear = (paras.length - 1) * PARA_GAP + FLY_FOR * .85 + 650;
+      const textClear = (paras.length - 1) * PARA_GAP + FLY_FOR * .85 + 270;
       setTimeout(() => {
         textBox.style.transition = `translate ${SCOOT_FOR}ms cubic-bezier(.65, 0, .35, 1)`;
         textBox.style.translate = '0px 0';

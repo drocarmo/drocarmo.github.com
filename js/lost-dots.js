@@ -507,11 +507,11 @@
     // The empty spots, as faint rings; the one a held dot would drop into lights up
     let target = null;
     if (held) { const hole = nearestHole(held.s.x, held.s.y); if (hole && hole.dist < SNAP * 1.8) target = hole.d; }
-    ctx.lineWidth = 1;
+    ctx.lineWidth = .75;
     for (const d of dots) {
       if (!d.lost) continue;
       const hot = d === target || d.claimed;
-      ctx.globalAlpha = hot ? .95 : .5 + .25 * Math.sin(t / 320 + d.hx);
+      ctx.globalAlpha = hot ? .6 : .16 + .06 * Math.sin(t / 320 + d.hx);
       ctx.beginPath();
       ctx.arc(d.x, d.y, gap * .6 + (hot ? 2 + Math.sin(t / 90) : 0), 0, Math.PI * 2);
       ctx.stroke();

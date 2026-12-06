@@ -100,9 +100,10 @@ body.intro-open .scroll-hint {
   .intro-cover.scatter & { animation: none; opacity: 0; pointer-events: none; transition: opacity .2s; }
 }
 
-// On phones the photos sit at the very top, so leave the sound button its own strip above them
+// On phones the photos sit near the top, so leave the sound button its own strip above them,
+// with some room below it so the page doesn't start hard against the top of the screen
 @media screen and (max-width: 699px) {
-  body.has-intro-cover .home { padding-top: calc(60px + env(safe-area-inset-top, 0px)); }
+  body.has-intro-cover .home { padding-top: calc(108px + env(safe-area-inset-top, 0px)); }
 }
 
 // On desktop the page is centred in the window; a top margin the height of the sound button's

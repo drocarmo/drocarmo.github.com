@@ -109,7 +109,7 @@
     .intro {
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: 40px;  // room between the photos and the text below them
       padding: 16px;
 
       // Narrower screens stack it all: one set of photos, the text, then the other set.
@@ -316,9 +316,10 @@
       .intro-text {
         display: flex;
         flex-direction: column;
-        gap: 16px;
+        gap: 12px;
 
         @include grid.screen-medium {
+          gap: 16px;
           max-width: 620px;
         }
 
@@ -332,6 +333,11 @@
         p {
           margin: 0;
           text-wrap: pretty;  // no paragraph ends on a lone word
+
+          // phones: smaller & tighter, so more of the intro fits on the first screen
+          @media screen and (max-width: 699px) {
+            &:not(.cursive) { font-size: 17px; line-height: 1.4; letter-spacing: -0.03em; }
+          }
 
           // a touch smaller beside the photos, so the text has room above and below it
           @include grid.screen-large {

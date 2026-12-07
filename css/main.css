@@ -602,8 +602,8 @@ body {
   justify-items: center;
   align-items: center;
   perspective: 1000px;
-  --spread: 0.38;
-  --spread-far: 0.85;
+  --spread: 0.55;
+  --spread-far: 0.7;
   --stagger: 0px;
   --visible: 2.5;
   --shrink: 0.12;
@@ -1529,6 +1529,46 @@ body.intro-open .intro-carousel__dots {
   opacity: 0.85;
 }
 
+.work-reveal .work-item__asset {
+  --tilt: 0.5deg;
+  opacity: 0;
+  translate: 0 40px;
+  rotate: var(--tilt);
+}
+@media screen and (min-width: 700px) {
+  .work-reveal .work-item__asset {
+    --tilt: 1deg;
+  }
+}
+.work-reveal .work-item__asset.is-in {
+  animation: work-asset-in 1100ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes work-asset-in {
+  0% {
+    opacity: 0;
+    translate: 0 40px;
+    rotate: var(--tilt);
+  }
+  50% {
+    opacity: 1;
+    translate: 0 -5px;
+    rotate: calc(var(--tilt) * -0.6);
+  }
+  70% {
+    translate: 0 2px;
+    rotate: calc(var(--tilt) * 0.35);
+  }
+  85% {
+    translate: 0 -1px;
+    rotate: calc(var(--tilt) * -0.12);
+  }
+  100% {
+    opacity: 1;
+    translate: 0 0;
+    rotate: 0deg;
+  }
+}
 .work-item__title {
   margin: 0;
   white-space: nowrap;
@@ -1616,7 +1656,7 @@ body.intro-open .intro-carousel__dots {
 }
 
 .work-intro {
-  color: rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.5);
   margin-bottom: -64px;
   align-items: flex-start;
   text-align: left;
@@ -1624,6 +1664,7 @@ body.intro-open .intro-carousel__dots {
 }
 @media screen and (min-width: 700px) {
   .work-intro {
+    color: rgba(255, 255, 255, 0.2);
     margin-bottom: -96px;
     align-items: center;
     text-align: center;

@@ -132,6 +132,27 @@
   &:hover .work-item__asset { opacity: 0.85; }
 }
 
+// As each image scrolls into view it slides up lightly and wiggles a little before it settles
+// (js/work-reveal.js adds .work-reveal to the page, then .is-in to each image as it arrives)
+.work-reveal .work-item__asset {
+  --tilt: 0.5deg;  // phones: half the tilt, since the images run edge to edge
+  opacity: 0;
+  translate: 0 40px;
+  rotate: var(--tilt);
+
+  @include grid.screen-medium { --tilt: 1deg; }
+
+  &.is-in { animation: work-asset-in 1100ms cubic-bezier(.2, .8, .2, 1) both; }
+}
+
+@keyframes work-asset-in {
+  0%   { opacity: 0; translate: 0 40px; rotate: var(--tilt); }
+  50%  { opacity: 1; translate: 0 -5px; rotate: calc(var(--tilt) * -0.6); }
+  70%  { translate: 0 2px; rotate: calc(var(--tilt) * 0.35); }
+  85%  { translate: 0 -1px; rotate: calc(var(--tilt) * -0.12); }
+  100% { opacity: 1; translate: 0 0; rotate: 0deg; }
+}
+
 .work-item__title {
   margin: 0;
   white-space: nowrap;
@@ -216,7 +237,9 @@
 
 // the line that opens the list: sits closer to the first project than the projects sit to each other
 .work-intro {
-  color: rgba(255, 255, 255, 0.2);  // the same faint white as the scroll arrow above it
+  // phones: brighter, so it reads on a small screen; wider screens: the same faint white as the
+  // scroll arrow above it
+  color: rgba(255, 255, 255, 0.5);
   margin-bottom: -64px;
   // phones: left-aligned in the intro's text column, under the arrow
   align-items: flex-start;
@@ -224,6 +247,7 @@
   padding: 0 16px;
 
   @include grid.screen-medium {
+    color: rgba(255, 255, 255, 0.2);
     margin-bottom: -96px;
     align-items: center;
     text-align: center;

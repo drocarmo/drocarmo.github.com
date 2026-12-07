@@ -218,7 +218,16 @@
 .work-intro {
   color: rgba(255, 255, 255, 0.2);  // the same faint white as the scroll arrow above it
   margin-bottom: -64px;
+  // phones: left-aligned in the intro's text column, under the arrow
+  align-items: flex-start;
+  text-align: left;
+  padding: 0 16px;
 
-  @include grid.screen-medium { margin-bottom: -96px; }
+  @include grid.screen-medium {
+    margin-bottom: -96px;
+    align-items: center;
+    text-align: center;
+    padding: 0;
+  }
   @include grid.screen-large { margin-bottom: -120px; }
 }

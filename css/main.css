@@ -793,7 +793,28 @@ html:has(.scroll-hint) {
 }
 
 .scroll-hint {
-  display: none;
+  display: block;
+  width: fit-content;
+  margin: 72px 0 0 8px;
+  padding: 8px;
+  color: #fff;
+  animation: scroll-hint-bob 2.4s ease-in-out infinite;
+}
+.scroll-hint, .scroll-hint:hover {
+  box-shadow: none;
+}
+.scroll-hint svg {
+  display: block;
+  opacity: 0.2;
+  transition: opacity 0.3s ease;
+}
+.scroll-hint:hover svg, .scroll-hint:focus-visible svg {
+  opacity: 0.6;
+}
+@media screen and (min-width: 700px) {
+  .scroll-hint {
+    display: none;
+  }
 }
 @media screen and (min-width: 1200px) {
   .scroll-hint {
@@ -802,20 +823,7 @@ html:has(.scroll-hint) {
     left: 50%;
     bottom: 28px;
     translate: -50% 0;
-    padding: 8px;
-    color: #fff;
-    animation: scroll-hint-bob 2.4s ease-in-out infinite;
-  }
-  .scroll-hint, .scroll-hint:hover {
-    box-shadow: none;
-  }
-  .scroll-hint svg {
-    display: block;
-    opacity: 0.2;
-    transition: opacity 0.3s ease;
-  }
-  .scroll-hint:hover svg, .scroll-hint:focus-visible svg {
-    opacity: 0.6;
+    margin: 0;
   }
 }
 
@@ -1610,10 +1618,16 @@ body.intro-open .intro-carousel__dots {
 .work-intro {
   color: rgba(255, 255, 255, 0.2);
   margin-bottom: -64px;
+  align-items: flex-start;
+  text-align: left;
+  padding: 0 16px;
 }
 @media screen and (min-width: 700px) {
   .work-intro {
     margin-bottom: -96px;
+    align-items: center;
+    text-align: center;
+    padding: 0;
   }
 }
 @media screen and (min-width: 1200px) {

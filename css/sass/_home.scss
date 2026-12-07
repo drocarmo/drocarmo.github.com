@@ -374,9 +374,23 @@
 
 html:has(.scroll-hint) { scroll-behavior: smooth; }
 
-// Wide screens: a faint arrow at the bottom of the first screen, hinting at the work below
+// A faint arrow hinting at the work below. Phones: under the intro, in line with its text.
+// Wide screens: at the bottom of the first screen, centred.
 .scroll-hint {
-  display: none;
+  display: block;
+  width: fit-content;
+  margin: 72px 0 0 8px;  // lines the arrow's stroke up with the intro text (padding below is 8px)
+  padding: 8px;
+  color: #fff;
+  &, &:hover { box-shadow: none; }  // no link underline
+  animation: scroll-hint-bob 2.4s ease-in-out infinite;
+
+  // the faintness sits on the arrow itself, since the link's own opacity fades in with the intro
+  svg { display: block; opacity: 0.2; transition: opacity 0.3s ease; }
+  &:hover svg,
+  &:focus-visible svg { opacity: 0.6; }
+
+  @include grid.screen-medium { display: none; }
 
   @include grid.screen-large {
     display: block;
@@ -384,15 +398,7 @@ html:has(.scroll-hint) { scroll-behavior: smooth; }
     left: 50%;
     bottom: 28px;
     translate: -50% 0;
-    padding: 8px;
-    color: #fff;
-    &, &:hover { box-shadow: none; }  // no link underline
-    animation: scroll-hint-bob 2.4s ease-in-out infinite;
-
-    // the faintness sits on the arrow itself, since the link's own opacity fades in with the intro
-    svg { display: block; opacity: 0.2; transition: opacity 0.3s ease; }
-    &:hover svg,
-    &:focus-visible svg { opacity: 0.6; }
+    margin: 0;
   }
 }
 

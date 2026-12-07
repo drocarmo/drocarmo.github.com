@@ -209,17 +209,29 @@ title: Designer, engineer & creative technologist
         <p class="work-item__summary">A daily photo app where friends share one unfiltered moment at the same time, every day. Available now on <a href="https://apps.apple.com/us/app/bereal-your-friends-for-real/id1459645446" target="_blank">iOS</a> &amp; <a href="https://play.google.com/store/apps/details?id=com.bereal.ft" target="_blank">Android</a>.</p>
       </div>
     </article>
+    {% endif %}
     <article class="work-item">
-      <div class="work-item__asset" aria-hidden="true"></div>
+      <div class="work-item__asset">
+        <img
+          src="/assets/images/work/huddles-1840.webp?v=2"
+          srcset="/assets/images/work/huddles-920.webp?v=2 920w, /assets/images/work/huddles-1840.webp?v=2 1840w"
+          sizes="(min-width: 1040px) 920px, calc(100vw - 40px)"
+          alt="A Slack huddle on iPhone and iPad, with a shared screen and teammates on video, over an illustrated forest"
+          width="1840"
+          height="1150"
+          loading="lazy"
+          decoding="async">
+      </div>
       <div class="work-item__info">
         <div class="work-item__heading">
           <img class="work-item__icon" src="/assets/images/slack.png" alt="" width="32" height="32" loading="lazy" decoding="async">
           <h2 class="work-item__title">Slack Huddles</h2>
           <p class="work-item__meta">Co-inventor, Staff Product Designer<span class="work-item__years">2020–23</span></p>
         </div>
-        <p class="work-item__summary">Lightweight audio &amp; video calls that start in a click from any channel or DM, so teams can talk it through without booking a meeting. Available now in <a href="https://slack.com/" target="_blank">Slack</a>, on all platforms.</p>
+        <p class="work-item__summary">Lightweight ad-hoc audio &amp; video calls that start with a simple toggle from any channel or DM, so teams can talk it out without booking a meeting. Available now in <a href="https://slack.com/features/huddles" target="_blank">Slack</a>, on all platforms.</p>
       </div>
     </article>
+    {% if jekyll.environment == "development" %}
     <article class="work-item">
       <div class="work-item__asset" aria-hidden="true"></div>
       <div class="work-item__info">

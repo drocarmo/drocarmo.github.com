@@ -169,14 +169,15 @@
         // --visible is how many cards each side stay in view. On phones it's a
         // fan of five that runs off both edges, so the screen crops the outer cards.
         --spread: 0.38;
-        --spread-far: 0.46;
-        --stagger: 12px;
+        --spread-far: 0.85;  // far enough that the outer cards bleed off the screen's edges
+        --stagger: 0px;  // level, so both ends of the fan sit at the same height
         --visible: 2.5;
         --shrink: 0.12; // extra scale-down per step, so the front card dominates
 
         // tablets: the front photo big in the middle, the other two out at the edges
         @include grid.screen-medium {
           --fill: 1;
+          --stagger: 12px;
           --spread: 0.22;
           --spread-far: 0.11;
           --visible: 1.5;

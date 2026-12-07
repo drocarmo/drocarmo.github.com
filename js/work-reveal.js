@@ -1,5 +1,5 @@
-// Each work image slides up lightly as it scrolls into view, with a little wiggle before it
-// settles (styles in css/sass/_work.scss). Without this script, or with reduced motion,
+// As each work frame scrolls into view, the picture inside it slides up lightly with a little
+// wiggle before it settles (styles in css/sass/_work.scss). Without this script, or with reduced motion,
 // the images simply show.
 (() => {
   const assets = document.querySelectorAll('.work-item__asset');

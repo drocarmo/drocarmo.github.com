@@ -132,25 +132,28 @@
   &:hover .work-item__asset { opacity: 0.85; }
 }
 
-// As each image scrolls into view it slides up lightly and wiggles a little before it settles
-// (js/work-reveal.js adds .work-reveal to the page, then .is-in to each image as it arrives)
+// As each frame scrolls into view the picture inside it slides up lightly and wiggles a little
+// before it settles; the frame itself stays put and clips it. The picture starts enlarged
+// so its edges never show inside the frame while it moves.
+// (js/work-reveal.js adds .work-reveal to the page, then .is-in to each frame as it arrives)
 .work-reveal .work-item__asset {
-  --tilt: 0.5deg;  // phones: half the tilt, since the images run edge to edge
-  opacity: 0;
-  translate: 0 40px;
-  rotate: var(--tilt);
+  img {
+    opacity: 0;
+    translate: 0 2%;  // a share of its own height, so the slide stays inside the enlargement
+    rotate: 0.8deg;
+    scale: 1.1;
+  }
 
-  @include grid.screen-medium { --tilt: 1deg; }
-
-  &.is-in { animation: work-asset-in 1100ms cubic-bezier(.2, .8, .2, 1) both; }
+  &.is-in img { animation: work-asset-in 1200ms cubic-bezier(.2, .8, .2, 1) both; }
 }
 
+// each step stays enlarged enough to cover the frame at its tilt and offset
 @keyframes work-asset-in {
-  0%   { opacity: 0; translate: 0 40px; rotate: var(--tilt); }
-  50%  { opacity: 1; translate: 0 -5px; rotate: calc(var(--tilt) * -0.6); }
-  70%  { translate: 0 2px; rotate: calc(var(--tilt) * 0.35); }
-  85%  { translate: 0 -1px; rotate: calc(var(--tilt) * -0.12); }
-  100% { opacity: 1; translate: 0 0; rotate: 0deg; }
+  0%   { opacity: 0; translate: 0 2%; rotate: 0.8deg; scale: 1.1; }
+  50%  { opacity: 1; translate: 0 -0.6%; rotate: -0.6deg; scale: 1.04; }
+  70%  { translate: 0 0.3%; rotate: 0.35deg; scale: 1.025; }
+  85%  { translate: 0 -0.15%; rotate: -0.12deg; scale: 1.01; }
+  100% { opacity: 1; translate: 0 0; rotate: 0deg; scale: 1; }
 }
 
 .work-item__title {

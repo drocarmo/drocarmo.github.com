@@ -1507,6 +1507,20 @@ body.intro-open .intro-carousel__dots {
   }
 }
 
+.work-item__link {
+  display: block;
+  box-shadow: none;
+}
+.work-item__link:hover {
+  box-shadow: none;
+}
+.work-item__link .work-item__asset {
+  transition: opacity 400ms;
+}
+.work-item__link:hover .work-item__asset {
+  opacity: 0.85;
+}
+
 .work-item__title {
   margin: 0;
   white-space: nowrap;
@@ -1516,6 +1530,12 @@ body.intro-open .intro-carousel__dots {
   line-height: 1.2;
   font-size: 28px;
   color: var(--text);
+}
+.work-item__title a {
+  box-shadow: none;
+}
+.work-item__title a:hover {
+  box-shadow: inset 0 -2px var(--text);
 }
 @media screen and (min-width: 700px) {
   .work-item__title {
@@ -1581,6 +1601,25 @@ body.intro-open .intro-carousel__dots {
 }
 .work-more a {
   color: var(--text);
+}
+
+.work-more__face {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.work-intro {
+  color: rgba(255, 255, 255, 0.2);
+  margin-bottom: -64px;
+}
+@media screen and (min-width: 700px) {
+  .work-intro {
+    margin-bottom: -96px;
+  }
+}
+@media screen and (min-width: 1200px) {
+  .work-intro {
+    margin-bottom: -120px;
+  }
 }
 
 /*# sourceMappingURL=main.css.map */

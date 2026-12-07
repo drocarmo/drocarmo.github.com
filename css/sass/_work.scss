@@ -121,6 +121,17 @@
   }
 }
 
+// A project that has a write-up: its image and title both link to it. The image link drops the
+// underline links get everywhere else; the title only shows one on hover
+.work-item__link {
+  display: block;
+  box-shadow: none;
+  &:hover { box-shadow: none; }
+
+  .work-item__asset { transition: opacity 400ms; }
+  &:hover .work-item__asset { opacity: 0.85; }
+}
+
 .work-item__title {
   margin: 0;
   white-space: nowrap;
@@ -130,6 +141,11 @@
   line-height: 1.2;
   font-size: 28px;
   color: var(--text);
+
+  a {
+    box-shadow: none;
+    &:hover { box-shadow: inset 0 -2px var(--text); }
+  }
 
   @include grid.screen-medium {
     font-size: 34px;
@@ -193,4 +209,16 @@
 
   // the global link style already draws the underline, so no text-decoration on top of it
   a { color: var(--text); }
+}
+
+// the little face that signs off the page, in the same faint white as the line opening the list
+.work-more__face { color: rgba(255, 255, 255, 0.2); }
+
+// the line that opens the list: sits closer to the first project than the projects sit to each other
+.work-intro {
+  color: rgba(255, 255, 255, 0.2);  // the same faint white as the scroll arrow above it
+  margin-bottom: -64px;
+
+  @include grid.screen-medium { margin-bottom: -96px; }
+  @include grid.screen-large { margin-bottom: -120px; }
 }

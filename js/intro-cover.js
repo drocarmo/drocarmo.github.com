@@ -404,7 +404,14 @@
       setTimeout(() => { card.classList.add('is-revealing'); card.classList.remove('is-waiting'); }, at);
       setTimeout(() => card.classList.remove('is-revealing'), at + 700);
     });
-    document.querySelectorAll('.intro-carousel__dots').forEach(el => { el.style.transitionDelay = `${textDone + 3 * photoGap + 150}ms`; });
+    const dotsAt = textDone + 3 * photoGap + 150;
+    document.querySelectorAll('.intro-carousel__dots').forEach(el => { el.style.transitionDelay = `${dotsAt}ms`; });
+    // the scroll arrow comes in last, once the dots under the photos have faded in
+    const hint = document.querySelector('.scroll-hint');
+    if (hint) {
+      const hintAt = Math.max(dotsAt, (paras.length - 1) * PARA_GAP + LAUNCH_SPREAD + FLY_FOR * 1.2 + MELT_FOR) + 400;
+      hint.style.transitionDelay = `${hintAt}ms, ${hintAt}ms`;  // opacity, visibility
+    }
     flowStart = performance.now();
     wake();
     reveal();

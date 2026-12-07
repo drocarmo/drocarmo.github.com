@@ -132,29 +132,35 @@
   &:hover .work-item__asset { opacity: 0.85; }
 }
 
-// As each frame scrolls into view the picture inside it slides up lightly and wiggles a little
-// before it settles; the frame itself stays put and clips it. The picture starts enlarged
-// so its edges never show inside the frame while it moves.
+// As each frame scrolls into view the picture inside it slides up and tilts into place in one
+// smooth spring: it swings just past level once, then settles. The frame itself stays put and
+// clips it, and the picture starts slightly enlarged, easing back to full size more slowly than
+// it moves, so its edges never show inside the frame.
 // (js/work-reveal.js adds .work-reveal to the page, then .is-in to each frame as it arrives)
 .work-reveal .work-item__asset {
   img {
     opacity: 0;
-    translate: 0 2%;  // a share of its own height, so the slide stays inside the enlargement
-    rotate: 0.8deg;
-    scale: 1.1;
+    translate: 0 1.5%;  // a share of its own height, so the slide stays inside the enlargement
+    rotate: 0.5deg;
+    scale: 1.06;
   }
 
-  &.is-in img { animation: work-asset-in 1200ms cubic-bezier(.2, .8, .2, 1) both; }
+  &.is-in img {
+    // fallback for browsers without linear() easing: the same moves, eased out without the swing
+    animation:
+      work-asset-move 900ms cubic-bezier(.2, .8, .2, 1) both,
+      work-asset-fade 500ms ease-out both,
+      work-asset-zoom 1300ms cubic-bezier(.25, .6, .3, 1) both;
+    animation:
+      work-asset-move 1300ms linear(0, 0.035, 0.128, 0.26, 0.412, 0.571, 0.724, 0.862, 0.978, 1.07, 1.138, 1.18, 1.202, 1.204, 1.193, 1.171, 1.142, 1.11, 1.077, 1.047, 1.02, 0.998, 0.98, 0.968, 0.961, 0.958, 0.959, 0.962, 0.967, 0.973, 0.98, 0.986, 0.992, 0.998, 1.002, 1.005, 1.007, 1.008, 1.009, 1.008, 1) both,
+      work-asset-fade 500ms ease-out both,
+      work-asset-zoom 1300ms cubic-bezier(.25, .6, .3, 1) both;
+  }
 }
 
-// each step stays enlarged enough to cover the frame at its tilt and offset
-@keyframes work-asset-in {
-  0%   { opacity: 0; translate: 0 2%; rotate: 0.8deg; scale: 1.1; }
-  50%  { opacity: 1; translate: 0 -0.6%; rotate: -0.6deg; scale: 1.04; }
-  70%  { translate: 0 0.3%; rotate: 0.35deg; scale: 1.025; }
-  85%  { translate: 0 -0.15%; rotate: -0.12deg; scale: 1.01; }
-  100% { opacity: 1; translate: 0 0; rotate: 0deg; scale: 1; }
-}
+@keyframes work-asset-move { to { translate: 0 0; rotate: 0deg; } }
+@keyframes work-asset-fade { to { opacity: 1; } }
+@keyframes work-asset-zoom { to { scale: 1; } }
 
 .work-item__title {
   margin: 0;

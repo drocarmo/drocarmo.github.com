@@ -1449,6 +1449,7 @@ body.intro-open .intro-carousel__dots {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  padding: 0 16px;
 }
 @media screen and (min-width: 700px) {
   .work-item__info {
@@ -1456,6 +1457,7 @@ body.intro-open .intro-carousel__dots {
     grid-template-columns: minmax(max-content, 2fr) 3fr;
     gap: 40px;
     align-items: start;
+    padding: 0;
   }
 }
 
@@ -1541,7 +1543,8 @@ body.intro-open .intro-carousel__dots {
 
 .work-item__summary {
   margin: 0;
-  font-size: 19px;
+  font-size: 17px;
+  line-height: 1.4;
   letter-spacing: -0.03em;
   color: rgba(241, 249, 255, 0.78);
   text-wrap: pretty;
@@ -1549,6 +1552,8 @@ body.intro-open .intro-carousel__dots {
 @media screen and (min-width: 700px) {
   .work-item__summary {
     font-size: 20px;
+    line-height: 1.5;
+    letter-spacing: -0.03em;
     padding-top: 6px;
   }
 }

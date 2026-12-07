@@ -59,6 +59,8 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
+  // phones: the text lines up with the intro's text column, a little inside the asset
+  padding: 0 16px;
 
   @include grid.screen-medium {
     display: grid;
@@ -67,6 +69,7 @@
     grid-template-columns: minmax(max-content, 2fr) 3fr;
     gap: 40px;
     align-items: start;
+    padding: 0;
   }
 }
 
@@ -150,13 +153,17 @@
 
 .work-item__summary {
   margin: 0;
-  font-size: 19px;
-  letter-spacing: type.$tracking-serif;
+  // phones: the same size and spacing as the intro's text
+  font-size: 17px;
+  line-height: 1.4;
+  letter-spacing: -0.03em;
   color: rgba(241, 249, 255, 0.78);
   text-wrap: pretty;
 
   @include grid.screen-medium {
     font-size: 20px;
+    line-height: 1.5;
+    letter-spacing: type.$tracking-serif;
     padding-top: 6px;
   }
 }

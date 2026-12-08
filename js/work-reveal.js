@@ -1,8 +1,8 @@
 // As each work frame scrolls into view, the picture inside it slides up lightly with a little
-// wiggle before it settles (styles in css/sass/_work.scss). Without this script, or with reduced motion,
-// the images simply show.
+// wiggle before it settles, and the text under it rises in line by line (styles in
+// css/sass/_work.scss). Without this script, or with reduced motion, they simply show.
 (() => {
-  const assets = document.querySelectorAll('.work-item__asset');
+  const assets = document.querySelectorAll('.work-item__asset, .work-item__info');
   if (!assets.length || !('IntersectionObserver' in window)) return;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 

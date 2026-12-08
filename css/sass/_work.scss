@@ -158,6 +158,42 @@
   }
 }
 
+// The text under each frame rises into place line by line as it scrolls into view: the title
+// (with its icon), then the role and years, then the summary, each lifting out of a soft blur
+// a beat after the one before it (after transitions.dev's "Texts reveal")
+.work-reveal .work-item__info {
+  --rise-dur: 500ms;
+  --rise-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --rise-gap: 40ms;
+
+  .work-item__icon,
+  .work-item__title,
+  .work-item__meta,
+  .work-item__summary {
+    opacity: 0;
+    transform: translateY(12px);  // the icon's `translate` nudge stays separate
+    filter: blur(3px);
+    transition:
+      opacity var(--rise-dur) var(--rise-ease),
+      transform var(--rise-dur) var(--rise-ease),
+      filter var(--rise-dur) var(--rise-ease);
+  }
+
+  .work-item__meta { transition-delay: var(--rise-gap); }
+  .work-item__summary { transition-delay: calc(var(--rise-gap) * 2); }
+
+  &.is-in {
+    .work-item__icon,
+    .work-item__title,
+    .work-item__meta,
+    .work-item__summary {
+      opacity: 1;
+      transform: none;
+      filter: none;
+    }
+  }
+}
+
 @keyframes work-asset-move { to { translate: 0 0; rotate: 0deg; } }
 @keyframes work-asset-fade { to { opacity: 1; } }
 @keyframes work-asset-zoom { to { scale: 1; } }

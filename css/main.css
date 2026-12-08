@@ -1542,6 +1542,35 @@ body.intro-open .intro-carousel__dots {
   animation: work-asset-move 1300ms linear(0, 0.035, 0.128, 0.26, 0.412, 0.571, 0.724, 0.862, 0.978, 1.07, 1.138, 1.18, 1.202, 1.204, 1.193, 1.171, 1.142, 1.11, 1.077, 1.047, 1.02, 0.998, 0.98, 0.968, 0.961, 0.958, 0.959, 0.962, 0.967, 0.973, 0.98, 0.986, 0.992, 0.998, 1.002, 1.005, 1.007, 1.008, 1.009, 1.008, 1) both, work-asset-fade 500ms ease-out both, work-asset-zoom 1300ms cubic-bezier(0.25, 0.6, 0.3, 1) both;
 }
 
+.work-reveal .work-item__info {
+  --rise-dur: 500ms;
+  --rise-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --rise-gap: 40ms;
+}
+.work-reveal .work-item__info .work-item__icon,
+.work-reveal .work-item__info .work-item__title,
+.work-reveal .work-item__info .work-item__meta,
+.work-reveal .work-item__info .work-item__summary {
+  opacity: 0;
+  transform: translateY(12px);
+  filter: blur(3px);
+  transition: opacity var(--rise-dur) var(--rise-ease), transform var(--rise-dur) var(--rise-ease), filter var(--rise-dur) var(--rise-ease);
+}
+.work-reveal .work-item__info .work-item__meta {
+  transition-delay: var(--rise-gap);
+}
+.work-reveal .work-item__info .work-item__summary {
+  transition-delay: calc(var(--rise-gap) * 2);
+}
+.work-reveal .work-item__info.is-in .work-item__icon,
+.work-reveal .work-item__info.is-in .work-item__title,
+.work-reveal .work-item__info.is-in .work-item__meta,
+.work-reveal .work-item__info.is-in .work-item__summary {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
 @keyframes work-asset-move {
   to {
     translate: 0 0;

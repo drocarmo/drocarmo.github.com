@@ -218,6 +218,73 @@
   }
 }
 
+// A project with a case study: hovering its title slides a little arrow out from behind the
+// word with a springy overshoot, then it nudges forward while the pointer stays. Phones can't
+// hover, so there it simply shows.
+.work-item__title a.work-item__study {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  &:hover { box-shadow: none; }
+}
+
+.work-item__arrow {
+  // a little round bubble with a chunky arrow in it
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #1c1f21;  // a solid, dark grey bubble
+  color: var(--text);
+  translate: 0 0.08em;  // level with the middle of the lowercase letters
+  opacity: 0;
+  transform: translateX(-8px) scale(0.4) rotate(-20deg);
+  transition:
+    opacity 160ms ease-out,
+    background-color 200ms ease-out,
+    transform 600ms linear(0, 0.26 6%, 0.76 15%, 1.1 24%, 1.22 31%, 1.2 37%, 1.06 48%, 0.97 60%, 0.98 72%, 1.01 84%, 1);
+
+  svg { width: 12px; height: 12px; display: block; }
+
+  .work-item__study:hover &,
+  .work-item__study:focus-visible & {
+    opacity: 1;
+    background: #222527;
+    transform: none;
+  }
+
+  // once it lands, the arrow inside hops forward now and then
+  .work-item__study:hover & svg,
+  .work-item__study:focus-visible & svg {
+    animation: work-arrow-nudge 1.3s ease-in-out 600ms infinite;
+  }
+
+  @include grid.screen-medium {
+    width: 24px;
+    height: 24px;
+    svg { width: 13px; height: 13px; }
+  }
+
+  @media (hover: none) {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: opacity 160ms ease-out, background-color 200ms ease-out;
+    transform: none;
+    .work-item__study:hover & svg,
+    .work-item__study:focus-visible & svg { animation: none; }
+  }
+}
+
+@keyframes work-arrow-nudge {
+  0%, 60%, 100% { transform: translateX(0); }
+  25% { transform: translateX(2.5px); }
+}
+
 .work-item__meta {
   margin: 6px 0 0;
   font-size: 17px;

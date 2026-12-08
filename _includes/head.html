@@ -3,6 +3,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="Copyright" content="Copyright Pedro Carmo 2015. All Rights Reserved.">
+  <!-- what LinkedIn, Slack, iMessage, X and others show when the site is shared -->
+  {% assign share_title = "Pedro Carmo · " | append: page.title %}
+  {% assign share_description = page.description | default: "Designer, engineer & creative technologist born in São Paulo, Brazil, helping companies like Duolingo, Slack & Kickstarter build thoughtfully crafted software for millions of people." %}
+  {% assign share_url = "https://drocarmo.com" | append: page.url | replace: "/index.html", "/" %}
+  <meta name="description" content="{{ share_description | escape }}">
+  <link rel="canonical" href="{{ share_url }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pedro Carmo">
+  <meta property="og:title" content="{{ share_title | escape }}">
+  <meta property="og:description" content="{{ share_description | escape }}">
+  <meta property="og:url" content="{{ share_url }}">
+  <meta property="og:image" content="https://drocarmo.com/assets/images/share-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Pedro Carmo, designer, engineer & creative technologist">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ share_title | escape }}">
+  <meta name="twitter:description" content="{{ share_description | escape }}">
+  <meta name="twitter:image" content="https://drocarmo.com/assets/images/share-card.jpg">
   <!-- the favicon is a round crop of my portrait; the home-screen icon stays square, since iOS rounds its corners -->
   <link rel="icon" href="{{ base.url }}/assets/images/favicon.png?v=3" type="image/png" sizes="128x128">
   <link rel="apple-touch-icon" href="{{ base.url }}/assets/images/apple-touch-icon.png">

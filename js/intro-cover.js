@@ -1,6 +1,39 @@
 // Particle-portrait cover: the avatar drawn as a halftone of dots on a hex grid, framed in a
 // rounded square. Dots scatter from the pointer and spring home; a click sends them streaming
 // into the lines of the intro, where they melt into the text as it forms.
+
+// Centre the intro by its words, not its box. The lines are ragged on the right, so a centred box
+// leaves the text sitting left of the centred portrait. Wherever the box is centred (not on
+// phones, where it runs edge to edge), nudge it right by half the gap its longest line leaves.
+// The cover hides the text until it opens, and it is measured again then, so it never visibly moves.
+window.introInkNudge = (() => {
+  const box = document.querySelector('.intro-text');
+  if (!box) return () => {};
+  const nudge = () => {
+    box.style.setProperty('--ink-nudge', '0px');
+    const parent = getComputedStyle(box.parentElement);
+    if (parent.flexDirection !== 'row' && parent.alignItems !== 'center') return;
+    const b = box.getBoundingClientRect();
+    let left = Infinity, right = -Infinity;
+    for (const p of box.querySelectorAll('p')) {
+      const range = document.createRange();
+      range.selectNodeContents(p);
+      for (const r of range.getClientRects()) {
+        if (r.width < 2) continue;
+        left = Math.min(left, r.left); right = Math.max(right, r.right);
+      }
+    }
+    if (!isFinite(left)) return;
+    const shift = Math.round(((b.right - right) - (left - b.left)) / 2);
+    if (Math.abs(shift) >= 4) box.style.setProperty('--ink-nudge', `${shift}px`);
+  };
+  nudge();
+  if (document.fonts) document.fonts.ready.then(nudge);
+  let timer;
+  addEventListener('resize', () => { clearTimeout(timer); timer = setTimeout(nudge, 100); });
+  return nudge;
+})();
+
 (() => {
   const cover = document.querySelector('.intro-cover');
   if (!cover) return;
@@ -314,13 +347,16 @@
     // photos sit above the text and arrive with its first paragraph.
     // With a stack of photos either side (wide screens), the text is already centred: it
     // streams in where it is and the stacks slide in from their own sides
+    window.introInkNudge();  // with the fonts surely in by now, still hidden under the cover
     const carousels = [...document.querySelectorAll('.intro-carousel')], textBox = document.querySelector('.intro-text');
     const carousel = carousels[0];
     const stacked = !carousel || !textBox || carousel.getBoundingClientRect().bottom <= textBox.getBoundingClientRect().top;
     let scoot = 0;
     if (!stacked && !reduce.matches) {
       const r = textBox.getBoundingClientRect();
-      scoot = Math.round(innerWidth / 2 - (r.left + r.width / 2));
+      // by where the words sit: the box is nudged right so its ragged lines centre
+      const inked = r.left + r.width / 2 - (parseFloat(textBox.style.getPropertyValue('--ink-nudge')) || 0);
+      scoot = Math.round(innerWidth / 2 - inked);
       if (Math.abs(scoot) < 24) scoot = 0;
       if (scoot) {
         textBox.style.transition = 'none';

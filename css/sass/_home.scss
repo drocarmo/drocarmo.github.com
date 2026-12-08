@@ -318,6 +318,9 @@
         display: flex;
         flex-direction: column;
         gap: 12px;
+        // set by js/intro-cover.js: moves the box right so its ragged lines, not the box, sit centred
+        margin-left: var(--ink-nudge, 0px);
+        margin-right: calc(-1 * var(--ink-nudge, 0px));
 
         @include grid.screen-medium {
           gap: 16px;

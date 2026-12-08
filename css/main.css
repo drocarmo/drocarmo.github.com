@@ -734,6 +734,8 @@ body {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  margin-left: var(--ink-nudge, 0px);
+  margin-right: calc(-1 * var(--ink-nudge, 0px));
 }
 @media screen and (min-width: 700px) {
   .home .body .intro .intro-text {

@@ -54,7 +54,8 @@
     vel += force * dt;
     angle += vel * dt;
     face.style.setProperty('--wipe', angle.toFixed(2) + 'deg');
-    squishVel += (-squish * 260 - squishVel * 16) * dt;
+    // a loose spring: it overshoots into a tall stretch and jiggles a few times before settling round
+    squishVel += (-squish * 320 - squishVel * 10.5) * dt;
     squish += squishVel * dt;
     face.style.setProperty('--squish', squish.toFixed(3));
     if (Math.abs(target - angle) < 0.05 && Math.abs(vel) < 0.05 &&

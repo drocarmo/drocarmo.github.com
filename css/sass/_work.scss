@@ -344,7 +344,24 @@
 }
 
 // the little face that signs off the page, in the same faint white as the line opening the list
-.work-more__face { color: rgba(255, 255, 255, 0.2); }
+.work-more__face {
+  color: rgba(255, 255, 255, 0.2);
+  transition: color 400ms ease-out;
+  // squishes down when you keep pushing past the end of the page (js/face-wipers.js sets --squish)
+  display: inline-block;
+  transform-origin: 50% 100%;
+  scale: calc(1 + var(--squish, 0) * 0.12) calc(1 - var(--squish, 0) * 0.2);
+  &.is-awake { color: rgba(255, 255, 255, 0.6); }
+}
+
+// easter egg: keep scrolling past the end and the arms swing with the mouse like windshield wipers,
+// pivoting where they meet the face (js/face-wipers.js sets --wipe)
+.work-more__arm {
+  display: inline-block;
+  rotate: var(--wipe, 0deg);
+  &--l { transform-origin: 85% 15%; }
+  &--r { transform-origin: 15% 15%; }
+}
 
 // the line that opens the list: sits closer to the first project than the projects sit to each other
 .work-intro {

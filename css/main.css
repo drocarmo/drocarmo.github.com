@@ -428,6 +428,7 @@ html,
 body {
   background: linear-gradient(to bottom, rgba(18, 22, 22, 0.8) 0%, rgba(3, 13, 28, 0.8) 100%), url("/assets/images/background.png") no-repeat center center fixed;
   background-size: cover;
+  background-color: #0a1019;
   color: var(--text);
   min-height: 100vh;
   overflow-x: clip;
@@ -1740,6 +1741,24 @@ body.intro-open .intro-carousel__dots {
 
 .work-more__face {
   color: rgba(255, 255, 255, 0.2);
+  transition: color 400ms ease-out;
+  display: inline-block;
+  transform-origin: 50% 100%;
+  scale: calc(1 + var(--squish, 0) * 0.12) calc(1 - var(--squish, 0) * 0.2);
+}
+.work-more__face.is-awake {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.work-more__arm {
+  display: inline-block;
+  rotate: var(--wipe, 0deg);
+}
+.work-more__arm--l {
+  transform-origin: 85% 15%;
+}
+.work-more__arm--r {
+  transform-origin: 15% 15%;
 }
 
 .work-intro {

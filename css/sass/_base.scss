@@ -30,6 +30,9 @@ body {
     linear-gradient(to bottom, rgba(18, 22, 22, 0.8) 0%, rgba(3, 13, 28, 0.8) 100%),
     url('/assets/images/background.png') no-repeat center center fixed;
   background-size: cover;
+  // what shows when you pull past the top or bottom of the page (macOS rubber-band): the page's own
+  // dark blue rather than the browser's white
+  background-color: #0a1019;
   color: var(--text);
   min-height: 100vh;
   overflow-x: clip; // carousel side cards bleed past the edges on small screens

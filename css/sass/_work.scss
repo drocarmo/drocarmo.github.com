@@ -268,8 +268,7 @@
   }
 
   @media (hover: none) {
-    opacity: 1;
-    transform: none;
+    display: none;  // touch screens can't hover, so leave the titles clean
   }
 
   @media (prefers-reduced-motion: reduce) {

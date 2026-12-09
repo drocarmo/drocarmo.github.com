@@ -1657,8 +1657,7 @@ body.intro-open .intro-carousel__dots {
 }
 @media (hover: none) {
   .work-item__arrow {
-    opacity: 1;
-    transform: none;
+    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -10,7 +10,9 @@
   var squish = 0, squishVel = 0;   // 0 = round, 1 = fully squashed
 
   function atEnd() {
-    return window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    // generous slack: phone toolbars change the viewport height as you scroll
+    var h = Math.min(window.innerHeight, document.documentElement.clientHeight || window.innerHeight);
+    return h + window.scrollY >= document.documentElement.scrollHeight - 40;
   }
 
   function wake() {
@@ -68,7 +70,11 @@
   window.addEventListener('wheel', function (e) { push(e.deltaY); }, { passive: true });
 
   var touchY = null;
-  window.addEventListener('touchstart', function (e) { touchY = e.touches[0].clientY; }, { passive: true });
+  window.addEventListener('touchstart', function (e) {
+    touchY = e.touches[0].clientY;
+    follow(e.touches[0].clientX);
+  }, { passive: true });
+  window.addEventListener('touchend', function () { touchY = null; }, { passive: true });
   window.addEventListener('touchmove', function (e) {
     var y = e.touches[0].clientY;
     if (touchY !== null) push(touchY - y);

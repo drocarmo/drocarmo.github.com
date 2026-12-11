@@ -34,15 +34,29 @@
     tick();
   }
 
+  // trackpads keep sending shrinking wheel deltas after your fingers lift (momentum). A run of
+  // shrinking deltas means you've let go, so the face springs back in one go right then instead of
+  // easing out with the momentum's long tail
+  var lastDy = 0, lastAt = 0, shrinking = 0, letGo = false;
+
   function push(dy) {
     if (dy > 0 && atEnd()) {
       pushed += dy;
-      // the further you pull past the end, the wider the face spreads; let go and it snaps back
-      // the faint tail of trackpad momentum doesn't count, so it lets go as the page settles
-      if (dy >= 3 || touchY !== null) pull += Math.min(dy, 120);
-      // a finger holds the stretch until it lifts; a wheel or trackpad lets go once it goes quiet
-      clearTimeout(releaseTimer);
-      if (touchY === null) releaseTimer = setTimeout(release, 160);
+      var now = performance.now();
+      if (now - lastAt > 200) { letGo = false; shrinking = 0; lastDy = 0; }   // a fresh gesture
+      if (touchY !== null) {
+        pull += dy;   // a finger holds the stretch until it lifts
+      } else {
+        if (dy < lastDy) shrinking++;
+        else if (dy > lastDy) { shrinking = 0; letGo = false; }
+        if (shrinking >= 4) letGo = true;
+        if (letGo) pull = 0;
+        else pull += Math.min(dy, 120);
+        // a mouse wheel's notches never shrink, so it lets go once it goes quiet
+        clearTimeout(releaseTimer);
+        releaseTimer = setTimeout(release, 120);
+      }
+      lastDy = dy; lastAt = now;
       tick();
       if (pushed > WAKE_AT) wake();
     } else if (dy < 0) {
@@ -61,13 +75,10 @@
     vel += force * dt;
     angle += vel * dt;
     face.style.setProperty('--wipe', angle.toFixed(2) + 'deg');
-    // the pull leaks away like the page's own rubber band, so as the page settles back to its end
-    // (trackpad momentum fading out included) the face settles back with it; a finger holds it
-    if (touchY === null) pull *= Math.exp(-dt / 0.1);
     // eases out toward 12px as you pull, then a bouncy spring back to tight when you let go
     var goal = SPREAD * (1 - Math.exp(-pull / 150));
-    spreadVel += ((goal - spread) * 520 - spreadVel * 13.5) * dt;
-    spread = Math.max(-2, spread + spreadVel * dt);
+    spreadVel += ((goal - spread) * 520 - spreadVel * 20) * dt;
+    spread += spreadVel * dt;   // no clamp: a hard floor made it stall mid-bounce
     face.style.setProperty('--spread', spread.toFixed(2) + 'px');
     if (Math.abs(target - angle) < 0.05 && Math.abs(vel) < 0.05 &&
         pull < 1 && Math.abs(goal - spread) < 0.02 && Math.abs(spreadVel) < 0.05) {

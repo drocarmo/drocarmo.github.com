@@ -1743,8 +1743,7 @@ body.intro-open .intro-carousel__dots {
   color: rgba(255, 255, 255, 0.2);
   transition: color 400ms ease-out;
   display: inline-block;
-  transform-origin: 50% 100%;
-  scale: calc(1 + var(--squish, 0) * 0.12) calc(1 - var(--squish, 0) * 0.2);
+  letter-spacing: var(--spread, 0px);
 }
 .work-more__face.is-awake {
   color: rgba(255, 255, 255, 0.6);
@@ -1753,9 +1752,11 @@ body.intro-open .intro-carousel__dots {
 .work-more__arm {
   display: inline-block;
   rotate: var(--wipe, 0deg);
+  letter-spacing: 0;
 }
 .work-more__arm--l {
   transform-origin: 85% 15%;
+  margin-right: var(--spread, 0px);
 }
 .work-more__arm--r {
   transform-origin: 15% 15%;

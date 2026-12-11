@@ -7,7 +7,8 @@
   var MAX = 42;        // degrees each way
   var WAKE_AT = 240;   // how far (in wheel/touch px) you have to push past the end
   var pushed = 0, awake = false, target = 0, angle = 0, vel = 0, raf = 0;
-  var squish = 0, squishVel = 0;   // 0 = round, 1 = fully squashed
+  var SPREAD = 12;     // px between characters at full pull
+  var pull = 0, spread = 0, spreadVel = 0, releaseTimer = 0;
 
   function atEnd() {
     // generous slack: phone toolbars change the viewport height as you scroll
@@ -36,14 +37,19 @@
   function push(dy) {
     if (dy > 0 && atEnd()) {
       pushed += dy;
-      // each push past the end squashes the face a little; it springs back once you stop
-      squish = Math.min(1, squish + Math.min(dy, 120) / 500);
+      // the further you pull past the end, the wider the face spreads; let go and it snaps back
+      pull += Math.min(dy, 120);
+      // a finger holds the stretch until it lifts; a wheel or trackpad lets go once it goes quiet
+      clearTimeout(releaseTimer);
+      if (touchY === null) releaseTimer = setTimeout(release, 160);
       tick();
       if (pushed > WAKE_AT) wake();
     } else if (dy < 0) {
       pushed = 0;
     }
   }
+
+  function release() { pull = 0; tick(); }
 
   // a springy follow, so the arms overshoot a touch and settle like wiper blades
   var last = 0;
@@ -54,13 +60,18 @@
     vel += force * dt;
     angle += vel * dt;
     face.style.setProperty('--wipe', angle.toFixed(2) + 'deg');
-    // a loose spring: it overshoots into a tall stretch and jiggles a few times before settling round
-    squishVel += (-squish * 320 - squishVel * 10.5) * dt;
-    squish += squishVel * dt;
-    face.style.setProperty('--squish', squish.toFixed(3));
+    // the pull leaks away like the page's own rubber band, so as the page settles back to its end
+    // (trackpad momentum fading out included) the face settles back with it; a finger holds it
+    if (touchY === null) pull *= Math.exp(-dt / 0.22);
+    // eases out toward 12px as you pull, then a bouncy spring back to tight when you let go
+    var goal = SPREAD * (1 - Math.exp(-pull / 300));
+    spreadVel += ((goal - spread) * 320 - spreadVel * 10.5) * dt;
+    spread = Math.max(-2, spread + spreadVel * dt);
+    face.style.setProperty('--spread', spread.toFixed(2) + 'px');
     if (Math.abs(target - angle) < 0.05 && Math.abs(vel) < 0.05 &&
-        Math.abs(squish) < 0.002 && Math.abs(squishVel) < 0.01) {
-      face.style.setProperty('--squish', '0');
+        pull < 1 && Math.abs(goal - spread) < 0.02 && Math.abs(spreadVel) < 0.05) {
+      pull = 0;
+      face.style.setProperty('--spread', '0px');
       raf = 0; last = 0;
       return;
     }
@@ -75,7 +86,7 @@
     touchY = e.touches[0].clientY;
     follow(e.touches[0].clientX);
   }, { passive: true });
-  window.addEventListener('touchend', function () { touchY = null; }, { passive: true });
+  window.addEventListener('touchend', function () { touchY = null; release(); }, { passive: true });
   window.addEventListener('touchmove', function (e) {
     var y = e.touches[0].clientY;
     if (touchY !== null) push(touchY - y);

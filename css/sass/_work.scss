@@ -347,10 +347,11 @@
 .work-more__face {
   color: rgba(255, 255, 255, 0.2);
   transition: color 400ms ease-out;
-  // squishes down when you keep pushing past the end of the page (js/face-wipers.js sets --squish)
+  // spreads its characters apart, up to 12px, the further you pull past the end of the page
+  // (js/face-wipers.js sets --spread). Each character gets the gap after it; the arms set their
+  // own so the face stays centred with no trailing gap
   display: inline-block;
-  transform-origin: 50% 100%;
-  scale: calc(1 + var(--squish, 0) * 0.12) calc(1 - var(--squish, 0) * 0.2);
+  letter-spacing: var(--spread, 0px);
   &.is-awake { color: rgba(255, 255, 255, 0.6); }
 }
 
@@ -359,7 +360,8 @@
 .work-more__arm {
   display: inline-block;
   rotate: var(--wipe, 0deg);
-  &--l { transform-origin: 85% 15%; }
+  letter-spacing: 0;
+  &--l { transform-origin: 85% 15%; margin-right: var(--spread, 0px); }
   &--r { transform-origin: 15% 15%; }
 }
 
